@@ -1,0 +1,15 @@
+{
+  "feature": "push-community",
+  "phase": "check",
+  "version": "0.2.0",
+  "matchRate": 91,
+  "iterationCount": 1,
+  "scopeCompleted": [
+    "module-infra",
+    "module-shared",
+    "module-api-user",
+    "module-admin",
+    "module-app"
+  ],
+  "updatedAt": "2026-06-18T11:45:00.000Z"
+}

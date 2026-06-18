@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "push-community-dev",
+    "dev": "push-community-dev",
+    "prod": "push-community-prod"
+  }
+}

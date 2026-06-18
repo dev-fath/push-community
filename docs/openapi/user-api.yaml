@@ -1,0 +1,99 @@
+openapi: 3.1.0
+info:
+  title: push-community User API
+  version: 1.0.0
+servers:
+  - url: /api/v1
+paths:
+  /config:
+    get:
+      operationId: getConfig
+      responses:
+        '200':
+          description: Public config
+  /posts:
+    get:
+      operationId: listPosts
+      parameters:
+        - name: cursor
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20, maximum: 20 }
+      responses:
+        '200':
+          description: Published feed
+  /posts/{id}:
+    get:
+      operationId: getPost
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Post detail (archived includes commentsReadOnly)
+        '404':
+          description: Not found
+  /posts/{id}/comments:
+    get:
+      operationId: listComments
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Masked comments
+    post:
+      operationId: createComment
+      security: [{ firebase: [] }]
+      responses:
+        '201':
+          description: Created
+        '403':
+          description: TERMS_REQUIRED | POST_ARCHIVED
+  /comments/{id}:
+    patch:
+      operationId: updateComment
+      security: [{ firebase: [] }]
+    delete:
+      operationId: deleteComment
+      security: [{ firebase: [] }]
+  /comments/{id}/report:
+    post:
+      operationId: reportComment
+      security: [{ firebase: [] }]
+  /fcm-tokens:
+    put:
+      operationId: upsertFcmToken
+      security: [{ firebase: [] }]
+  /fcm-tokens/consent:
+    patch:
+      operationId: updatePushConsent
+      security: [{ firebase: [] }]
+  /settings:
+    get:
+      operationId: getSettings
+      security: [{ firebase: [] }]
+  /settings/terms:
+    put:
+      operationId: acceptTerms
+      security: [{ firebase: [] }]
+  /auth/merge:
+    post:
+      operationId: mergeAnonymousAuth
+      security: [{ firebase: [] }]
+  /account:
+    delete:
+      operationId: deleteAccount
+      security: [{ firebase: [] }]
+components:
+  securitySchemes:
+    firebase:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

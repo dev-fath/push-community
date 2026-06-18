@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.next/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.firebase/
+service-account*.json
+firebase/service-account*.json
+
+# Firebase client configs (generate locally via pnpm flutterfire:configure)
+app/lib/firebase_options_dev.dart
+app/lib/firebase_options_prod.dart
+app/android/app/src/dev/google-services.json
+app/android/app/src/prod/google-services.json
+app/ios/Runner/Firebase/dev/GoogleService-Info.plist
+app/ios/Runner/Firebase/prod/GoogleService-Info.plist
+app/ios/Runner/GoogleService-Info.plist

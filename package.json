@@ -1,0 +1,23 @@
+{
+  "name": "push-community",
+  "private": true,
+  "scripts": {
+    "bootstrap:admin": "tsx scripts/bootstrap-admin.ts",
+    "build:shared": "pnpm --filter @push-community/shared build",
+    "test:shared": "pnpm --filter @push-community/shared test",
+    "test:l1": "bash scripts/l1-smoke.sh",
+    "setup:ios-firebase": "python3 scripts/setup_ios_firebase_flavors.py",
+    "flutterfire:configure": "bash scripts/flutterfire-configure.sh",
+    "dev:api-user": "pnpm --filter api-user dev",
+    "build:api-user": "pnpm --filter api-user build",
+    "dev:admin": "pnpm --filter admin dev",
+    "build:admin": "pnpm --filter admin build"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "bcryptjs": "^3.0.2",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

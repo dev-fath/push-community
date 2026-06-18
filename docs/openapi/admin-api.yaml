@@ -1,0 +1,84 @@
+openapi: 3.1.0
+info:
+  title: push-community Admin API
+  version: 1.0.0
+servers:
+  - url: /api/admin/v1
+paths:
+  /mfa/setup:
+    get:
+      operationId: getMfaSetup
+      summary: TOTP secret for enrollment
+      security: [{ adminSession: [] }]
+      responses:
+        '200':
+          description: Secret + otpauth URL
+  /mfa/enroll:
+    post:
+      operationId: enrollMfa
+      security: [{ adminSession: [] }]
+      responses:
+        '200':
+          description: MFA enrolled
+  /mfa/verify:
+    post:
+      operationId: verifyMfa
+      security: [{ adminSession: [] }]
+      responses:
+        '200':
+          description: MFA verified (12h TTL)
+  /posts:
+    get:
+      operationId: listAdminPosts
+      security: [{ adminMfa: [] }]
+    post:
+      operationId: createAdminPost
+      security: [{ adminMfa: [] }]
+  /posts/{id}:
+    get:
+      operationId: getAdminPost
+      security: [{ adminMfa: [] }]
+    patch:
+      operationId: patchAdminPost
+      security: [{ adminMfa: [] }]
+  /posts/{id}/push:
+    post:
+      operationId: sendAdminPush
+      security: [{ adminMfa: [] }]
+      responses:
+        '409':
+          description: PUSH_ALREADY_SENT
+  /comments:
+    get:
+      operationId: listAdminComments
+      security: [{ adminMfa: [] }]
+  /comments/{id}:
+    get:
+      operationId: getAdminComment
+      security: [{ adminMfa: [] }]
+  /comments/{id}/moderate:
+    patch:
+      operationId: moderateComment
+      security: [{ adminMfa: [] }]
+  /blocked-words:
+    get:
+      operationId: listBlockedWords
+      security: [{ adminMfa: [] }]
+    post:
+      operationId: createBlockedWord
+      security: [{ adminMfa: [] }]
+  /blocked-words/{id}:
+    delete:
+      operationId: deleteBlockedWord
+      security: [{ adminMfa: [] }]
+components:
+  securitySchemes:
+    adminSession:
+      type: apiKey
+      in: cookie
+      name: authjs.session-token
+    adminMfa:
+      type: apiKey
+      in: cookie
+      name: authjs.session-token
+      description: Session with mfaVerifiedAt within 12h
